@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Jemuran — Jemuran Otomatis Berbasis Arduino Uno</title>
+  <meta name="description" content="Smart Jemuran adalah proyek jemuran otomatis berbasis Arduino Uno yang mendeteksi hujan dengan sensor dan menutup atap menggunakan servo motor.">
+  <meta name="theme-color" content="#070e1a">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-root-margin="0px 0px -75%" tabindex="0">
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#deskripsi">Lewati ke konten</a>
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar navbar-expand-lg fixed-top navbar-glass" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand" href="#top">
+        <span class="brand-mark"><i class="bi bi-cloud-drizzle" aria-hidden="true"></i></span>
+        <span>Smart Jemuran</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+              aria-controls="navMenu" aria-expanded="false" aria-label="Buka menu navigasi">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="#deskripsi">Deskripsi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#latar-belakang">Latar Belakang</a></li>
+          <li class="nav-item"><a class="nav-link" href="#inovasi">Inovasi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#alat">Alat &amp; Bahan</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pembuatan">Pembuatan</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cara-kerja">Cara Kerja</a></li>
+          <li class="nav-item"><a class="nav-link" href="#dokumentasi">Dokumentasi</a></li>
+        </ul>
+        <a class="btn btn-accent btn-sm ms-lg-3 mt-3 mt-lg-0" href="#simulasi">Coba Simulasi</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+
+    <!-- ================= HERO ================= -->
+    <header class="hero">
+      <div class="container position-relative">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Proyek ICT 2026 · Arduino Uno</span>
+            <h1 class="hero-title">Jemuran yang tahu <span class="text-gradient">kapan harus berteduh.</span></h1>
+            <p class="hero-lead">
+              Smart Jemuran membaca kondisi cuaca lewat sensor hujan, lalu menutup atap secara otomatis
+              dengan servo motor. Pakaian tetap kering, tanpa perlu dipantau.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#simulasi" class="btn btn-accent btn-lg">
+                Coba simulasi <i class="bi bi-play-fill ms-1" aria-hidden="true"></i>
+              </a>
+              <a href="#cara-kerja" class="btn btn-ghost btn-lg">Cara kerja</a>
+            </div>
+
+            <div class="hero-stats">
+              <div>
+                <div class="value">1</div>
+                <div class="label">Sensor hujan</div>
+              </div>
+              <div>
+                <div class="value">&lt; 2 dtk</div>
+                <div class="label">Respons atap</div>
+              </div>
+              <div>
+                <div class="value">100%</div>
+                <div class="label">Otomatis</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="hero-visual">
+              <img src="assets/img/hero.svg" width="640" height="480"
+                   alt="Ilustrasi jemuran dengan atap otomatis yang menutup saat hujan turun">
+              <div class="float-card float-card--tl">
+                <span class="dot" aria-hidden="true"></span>
+                <span>
+                  <span class="fc-label">Status sensor</span>
+                  <span class="fc-value">Hujan terdeteksi</span>
+                </span>
+              </div>
+              <div class="float-card float-card--br">
+                <i class="bi bi-shield-check text-success" aria-hidden="true"></i>
+                <span>
+                  <span class="fc-label">Posisi atap</span>
+                  <span class="fc-value">Tertutup · 90°</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= DESKRIPSI ================= -->
+    <section class="section" id="deskripsi">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Deskripsi Project</span>
+          <h2>Satu sistem kecil untuk masalah yang sering kita alami.</h2>
+          <p>
+            Smart Jemuran adalah jemuran otomatis berbasis Arduino Uno. Alat ini memantau kondisi cuaca
+            di sekitar jemuran, menggerakkan atap pelindung saat hujan, dan menampilkan status sistem
+            pada layar LCD.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4 reveal">
+            <div class="card-surface">
+              <div class="icon-box"><i class="bi bi-droplet-half" aria-hidden="true"></i></div>
+              <h3 class="h6 fw-bold mb-2">Deteksi otomatis</h3>
+              <p class="mb-0 small">
+                Sensor hujan membaca keberadaan air dan mengirim nilai analog ke Arduino secara terus-menerus.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4 reveal">
+            <div class="card-surface">
+              <div class="icon-box"><i class="bi bi-gear-wide-connected" aria-hidden="true"></i></div>
+              <h3 class="h6 fw-bold mb-2">Atap bergerak</h3>
+              <p class="mb-0 small">
+                Servo motor memutar engsel atap ke posisi terbuka atau tertutup sesuai kondisi cuaca.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4 reveal">
+            <div class="card-surface">
+              <div class="icon-box"><i class="bi bi-display" aria-hidden="true"></i></div>
+              <h3 class="h6 fw-bold mb-2">Status real-time</h3>
+              <p class="mb-0 small">
+                LCD I2C menampilkan kondisi cuaca dan posisi atap dalam teks yang mudah dibaca.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col-lg-10 reveal">
+            <div class="callout">
+              <p>
+                Proyek ini menggabungkan elektronika dasar, pemrograman mikrokontroler, dan desain mekanik
+                sederhana menjadi satu solusi rumah tangga yang praktis dan terjangkau.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LATAR BELAKANG ================= -->
+    <section class="section section--alt" id="latar-belakang">
+      <div class="container">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-7 reveal">
+            <span class="eyebrow">Latar Belakang</span>
+            <h2 class="mt-3 mb-3" style="font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 800;">
+              Hujan tidak pernah memberi kabar lebih dulu.
+            </h2>
+            <p>
+              Indonesia beriklim tropis dengan curah hujan yang tinggi sepanjang tahun. Hujan sering turun
+              tiba-tiba, bahkan ketika pagi terlihat cerah. Bagi banyak keluarga, jemuran yang sedang
+              dijemur di halaman menjadi korban pertama.
+            </p>
+            <p>
+              Masalahnya sederhana: jemuran perlu diawasi. Saat penghuni rumah sedang bekerja, sekolah,
+              atau tidur, tidak ada yang bisa langsung mengangkat jemuran ketika hujan datang. Pakaian
+              pun basah, harus dicuci ulang, dan waktu serta air terbuang.
+            </p>
+            <p class="mb-0">
+              Smart Jemuran hadir sebagai solusi murah dan sederhana: alat yang menggantikan tugas
+              mengawasi jemuran, bekerja otomatis setiap saat.
+            </p>
+          </div>
+
+          <div class="col-lg-5 reveal">
+            <div class="card-surface">
+              <div class="icon-box"><i class="bi bi-bullseye" aria-hidden="true"></i></div>
+              <h3 class="h6 fw-bold mb-3">Tujuan proyek</h3>
+              <ul class="list-unstyled d-grid gap-3 mb-0">
+                <li class="d-flex gap-2 small">
+                  <i class="bi bi-check2-circle text-success mt-1" aria-hidden="true"></i>
+                  <span class="text-muted-2">Melindungi pakaian dari hujan secara otomatis.</span>
+                </li>
+                <li class="d-flex gap-2 small">
+                  <i class="bi bi-check2-circle text-success mt-1" aria-hidden="true"></i>
+                  <span class="text-muted-2">Mengurangi kebutuhan mengawasi jemuran sepanjang hari.</span>
+                </li>
+                <li class="d-flex gap-2 small">
+                  <i class="bi bi-check2-circle text-success mt-1" aria-hidden="true"></i>
+                  <span class="text-muted-2">Menggunakan komponen yang mudah didapat dan terjangkau.</span>
+                </li>
+                <li class="d-flex gap-2 small">
+                  <i class="bi bi-check2-circle text-success mt-1" aria-hidden="true"></i>
+                  <span class="text-muted-2">Menjadi media belajar elektronika dan pemrograman.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INOVASI ================= -->
+    <section class="section" id="inovasi">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Inovasi</span>
+          <h2>Bukan sekadar jemuran — ini sistem yang mengambil keputusan.</h2>
+          <p>
+            Yang membedakan Smart Jemuran dari jemuran biasa adalah kemampuannya membaca kondisi
+            lingkungan dan bertindak tanpa campur tangan manusia.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-3 reveal">
+            <div class="card-surface">
+              <div class="icon-box"><i class="bi bi-lightning-charge" aria-hidden="true"></i></div>
+              <h3 class="h6 fw-bold mb-2">Respons cepat</h3>
+              <p class="mb-0 small">
+                Atap mulai bergerak dalam hitungan detik setelah sensor mendeteksi air, sebelum pakaian sempat basah.
+              </p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3 reveal">
+            <div class="card-surface">
+              <div class="icon-box"><i class="bi bi-wifi-off" aria-hidden="true"></i></div>
+              <h3 class="h6 fw-bold mb-2">Bekerja mandiri</h3>
+              <p class="mb-0 small">
+                Tidak membutuhkan internet atau aplikasi. Seluruh logika berjalan langsung di Arduino Uno.
+              </p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3 reveal">
+            <div class="card-surface">
+              <div class="icon-box"><i class="bi bi-display" aria-hidden="true"></i></div>
+              <h3 class="h6 fw-bold mb-2">Umpan balik visual</h3>
+              <p class="mb-0 small">
+                LCD menampilkan status dengan jelas, sehingga pengguna tahu kondisi atap tanpa melihat ke halaman.
+              </p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3 reveal">
+            <div class="card-surface">
+              <div class="icon-box"><i class="bi bi-diagram-3" aria-hidden="true"></i></div>
+              <h3 class="h6 fw-bold mb-2">Siap dikembangkan</h3>
+              <p class="mb-0 small">
+                Rangkaian terbuka untuk ditambah modul IoT, buzzer, atau panel surya pada pengembangan berikutnya.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 mt-1">
+          <div class="col-md-6 reveal">
+            <div class="compare-card compare-card--before">
+              <h3><i class="bi bi-x-circle text-danger" aria-hidden="true"></i> Jemuran konvensional</h3>
+              <ul>
+                <li><i class="bi bi-dash text-danger" aria-hidden="true"></i> Harus diawasi terus-menerus</li>
+                <li><i class="bi bi-dash text-danger" aria-hidden="true"></i> Pakaian basah jika hujan tiba-tiba</li>
+                <li><i class="bi bi-dash text-danger" aria-hidden="true"></i> Perlu bolak-balik ke halaman</li>
+                <li><i class="bi bi-dash text-danger" aria-hidden="true"></i> Cuci ulang membuang waktu dan air</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6 reveal">
+            <div class="compare-card compare-card--after">
+              <h3><i class="bi bi-check2-circle text-success" aria-hidden="true"></i> Smart Jemuran</h3>
+              <ul>
+                <li><i class="bi bi-check2 text-success" aria-hidden="true"></i> Bekerja otomatis setiap saat</li>
+                <li><i class="bi bi-check2 text-success" aria-hidden="true"></i> Atap menutup saat hujan terdeteksi</li>
+                <li><i class="bi bi-check2 text-success" aria-hidden="true"></i> Status terpantau lewat LCD</li>
+                <li><i class="bi bi-check2 text-success" aria-hidden="true"></i> Pakaian terlindungi tanpa diawasi</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ALAT & BAHAN ================= -->
+    <section class="section section--alt" id="alat">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Alat &amp; Bahan</span>
+          <h2>Lima komponen utama, satu sistem yang utuh.</h2>
+          <p>
+            Seluruh komponen dipilih karena mudah didapat, murah, dan didukung oleh pustaka Arduino
+            yang tersedia luas.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-12 col-sm-6 col-lg-4 reveal">
+            <article class="component-card">
+              <div class="component-media">
+                <img src="assets/img/arduino.svg" width="320" height="240" loading="lazy"
+                     alt="Ilustrasi board Arduino Uno">
+              </div>
+              <div class="component-body">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                  <h3>Arduino Uno</h3>
+                  <span class="badge-soft">1 unit</span>
+                </div>
+                <p>Mikrokontroler ATmega328P sebagai otak sistem.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4 reveal">
+            <article class="component-card">
+              <div class="component-media">
+                <img src="assets/img/rain-sensor.svg" width="320" height="240" loading="lazy"
+                     alt="Ilustrasi modul sensor hujan dengan papan sensor dan modul komparator">
+              </div>
+              <div class="component-body">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                  <h3>Sensor Hujan</h3>
+                  <span class="badge-soft">1 modul</span>
+                </div>
+                <p>Papan sensor dan modul komparator untuk mendeteksi air.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4 reveal">
+            <article class="component-card">
+              <div class="component-media">
+                <img src="assets/img/servo.svg" width="320" height="240" loading="lazy"
+                     alt="Ilustrasi servo motor dengan tiga kabel">
+              </div>
+              <div class="component-body">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                  <h3>Servo Motor SG90</h3>
+                  <span class="badge-soft">1 unit</span>
+                </div>
+                <p>Penggerak atap dengan sudut putar 0–180°.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4 reveal">
+            <article class="component-card">
+              <div class="component-media">
+                <img src="assets/img/lcd.svg" width="320" height="240" loading="lazy"
+                     alt="Ilustrasi LCD 16x2 dengan modul I2C">
+              </div>
+              <div class="component-body">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                  <h3>LCD 16×2 I2C</h3>
+                  <span class="badge-soft">1 unit</span>
+                </div>
+                <p>Layar karakter dengan modul I2C, hanya butuh dua pin data.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4 reveal">
+            <article class="component-card">
+              <div class="component-media">
+                <img src="assets/img/jumper.svg" width="320" height="240" loading="lazy"
+                     alt="Ilustrasi kabel jumper dengan konektor Dupont">
+              </div>
+              <div class="component-body">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                  <h3>Kabel Jumper</h3>
+                  <span class="badge-soft">± 12 buah</span>
+                </div>
+                <p>Penghubung antar komponen, male–female dan male–male.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4 reveal">
+            <div class="card-surface d-flex flex-column justify-content-center">
+              <div class="icon-box"><i class="bi bi-tools" aria-hidden="true"></i></div>
+              <h3 class="h6 fw-bold mb-2">Alat pendukung</h3>
+              <p class="mb-0 small">
+                Laptop dengan Arduino IDE, kabel USB, obeng kecil, dan lem panas untuk merapikan mekanik atap.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FUNGSI KOMPONEN ================= -->
+    <section class="section" id="fungsi">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Fungsi Komponen</span>
+          <h2>Setiap komponen punya satu tugas yang jelas.</h2>
+          <p>
+            Pembagian tugas yang rapi membuat rangkaian mudah dirakit, diuji, dan diperbaiki ketika
+            ada bagian yang tidak bekerja.
+          </p>
+        </div>
+
+        <div class="table-wrap reveal">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead>
+                <tr>
+                  <th scope="col" style="min-width: 150px;">Komponen</th>
+                  <th scope="col">Fungsi</th>
+                  <th scope="col" style="min-width: 200px;">Koneksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Arduino Uno</strong></td>
+                  <td>Membaca nilai analog dari sensor, menjalankan logika keputusan, menggerakkan servo, dan mengirim teks ke LCD.</td>
+                  <td>Pusat kendali</td>
+                </tr>
+                <tr>
+                  <td><strong>Sensor hujan</strong></td>
+                  <td>Mendeteksi keberadaan air pada papan sensor. Semakin basah papan, semakin rendah nilai analog yang dikirim ke Arduino.</td>
+                  <td><span class="pin">VCC</span> 5V · <span class="pin">GND</span> GND · <span class="pin">AO</span> A0</td>
+                </tr>
+                <tr>
+                  <td><strong>Servo motor</strong></td>
+                  <td>Memutar engsel atap jemuran. Posisi 0° membuka atap, posisi 90° menutup atap.</td>
+                  <td><span class="pin">VCC</span> 5V · <span class="pin">GND</span> GND · <span class="pin">SIG</span> D9</td>
+                </tr>
+                <tr>
+                  <td><strong>LCD I2C</strong></td>
+                  <td>Menampilkan kondisi cuaca dan posisi atap dalam dua baris teks yang mudah dibaca.</td>
+                  <td><span class="pin">VCC</span> 5V · <span class="pin">GND</span> GND · <span class="pin">SDA</span> A4 · <span class="pin">SCL</span> A5</td>
+                </tr>
+                <tr>
+                  <td><strong>Kabel jumper</strong></td>
+                  <td>Menghubungkan seluruh komponen ke pin Arduino dan sumber daya.</td>
+                  <td>—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CARA PEMBUATAN ================= -->
+    <section class="section section--alt" id="pembuatan">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Cara Pembuatan</span>
+          <h2>Dirakit dalam tujuh langkah.</h2>
+          <p>
+            Urutan perakitan disusun dari yang paling sederhana ke yang paling kompleks, sehingga mudah
+            diikuti dan diuji secara bertahap.
+          </p>
+        </div>
+
+        <div class="row g-5">
+          <div class="col-lg-7 reveal">
+            <div class="steps">
+              <div class="step">
+                <div class="step-num">01</div>
+                <div class="step-body">
+                  <h3>Siapkan alat dan bahan</h3>
+                  <p>Letakkan semua komponen di permukaan kering yang tidak menghantarkan listrik. Pastikan Arduino dan sensor dalam kondisi baik.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">02</div>
+                <div class="step-body">
+                  <h3>Rakit sensor hujan</h3>
+                  <p>Hubungkan VCC sensor ke 5V, GND ke GND, dan pin AO ke A0 pada Arduino. Pin AO dipakai karena memberi nilai analog yang bisa dikalibrasi.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">03</div>
+                <div class="step-body">
+                  <h3>Pasang servo motor</h3>
+                  <p>Hubungkan kabel coklat ke GND, merah ke 5V, dan oranye (signal) ke pin D9. Pasang servo pada rangka atap dengan sekrup atau lem panas.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">04</div>
+                <div class="step-body">
+                  <h3>Hubungkan LCD I2C</h3>
+                  <p>Sambungkan VCC ke 5V, GND ke GND, SDA ke A4, dan SCL ke A5. Putar potensiometer di belakang modul jika teks belum terlihat jelas.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">05</div>
+                <div class="step-body">
+                  <h3>Unggah program</h3>
+                  <p>Buka Arduino IDE, pilih board Arduino Uno dan port yang sesuai, lalu unggah sketch Smart Jemuran.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">06</div>
+                <div class="step-body">
+                  <h3>Kalibrasi sensor</h3>
+                  <p>Basahi papan sensor dan catat nilai analog saat kering dan saat basah. Tentukan ambang (threshold) di antara kedua nilai tersebut.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">07</div>
+                <div class="step-body">
+                  <h3>Uji coba dan finishing</h3>
+                  <p>Teteskan air pada sensor, pastikan atap bergerak dan LCD berubah. Rapikan kabel lalu pasang rangkaian pada box pelindung.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5 reveal">
+            <div class="table-wrap mb-4">
+              <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th scope="col">Komponen</th>
+                      <th scope="col">Pin komponen</th>
+                      <th scope="col">Pin Arduino</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td rowspan="3"><strong>Sensor hujan</strong></td>
+                      <td>VCC</td><td><span class="pin">5V</span></td>
+                    </tr>
+                    <tr><td>GND</td><td><span class="pin">GND</span></td></tr>
+                    <tr><td>AO</td><td><span class="pin">A0</span></td></tr>
+
+                    <tr>
+                      <td rowspan="3"><strong>Servo motor</strong></td>
+                      <td>Merah (VCC)</td><td><span class="pin">5V</span></td>
+                    </tr>
+                    <tr><td>Coklat (GND)</td><td><span class="pin">GND</span></td></tr>
+                    <tr><td>Oranye (SIG)</td><td><span class="pin">D9</span></td></tr>
+
+                    <tr>
+                      <td rowspan="4"><strong>LCD I2C</strong></td>
+                      <td>VCC</td><td><span class="pin">5V</span></td>
+                    </tr>
+                    <tr><td>GND</td><td><span class="pin">GND</span></td></tr>
+                    <tr><td>SDA</td><td><span class="pin">A4</span></td></tr>
+                    <tr><td>SCL</td><td><span class="pin">A5</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="callout">
+              <p class="small">
+                <strong>Tips:</strong> jika atap terasa lemah, gunakan sumber daya terpisah untuk servo.
+                Servo menarik arus cukup besar saat menahan beban atap.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CARA KERJA ================= -->
+    <section class="section" id="cara-kerja">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Cara Kerja</span>
+          <h2>Dari tetesan air menjadi gerakan atap.</h2>
+          <p>
+            Sistem bekerja dalam satu siklus berulang yang cepat: baca sensor, ambil keputusan,
+            gerakkan atap, lalu tampilkan status.
+          </p>
+        </div>
+
+        <div class="flow reveal mb-5">
+          <div class="flow-node">
+            <i class="bi bi-droplet" aria-hidden="true"></i>
+            <strong>Sensor hujan</strong>
+            <span>Membaca keberadaan air</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></div>
+          <div class="flow-node">
+            <i class="bi bi-cpu" aria-hidden="true"></i>
+            <strong>Arduino Uno</strong>
+            <span>Membandingkan nilai dengan ambang</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></div>
+          <div class="flow-node">
+            <i class="bi bi-gear" aria-hidden="true"></i>
+            <strong>Servo motor</strong>
+            <span>Membuka atau menutup atap</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></div>
+          <div class="flow-node">
+            <i class="bi bi-display" aria-hidden="true"></i>
+            <strong>LCD I2C</strong>
+            <span>Menampilkan status sistem</span>
+          </div>
+        </div>
+
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-6 reveal">
+            <div class="table-wrap">
+              <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th scope="col">Kondisi</th>
+                      <th scope="col">Nilai sensor</th>
+                      <th scope="col">Posisi atap</th>
+                      <th scope="col">Tampilan LCD</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Cerah</strong></td>
+                      <td>Di atas ambang</td>
+                      <td>Terbuka (0°)</td>
+                      <td class="small">CUACA CERAH<br>ATAP TERBUKA</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Hujan</strong></td>
+                      <td>Di bawah ambang</td>
+                      <td>Tertutup (90°)</td>
+                      <td class="small">HUJAN TERDETEKSI<br>ATAP TERTUTUP</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="small mt-3 mb-0">
+              Nilai analog sensor menurun ketika papan sensor terkena air, karena air membentuk jalur
+              konduktif di antara jalur tembaga pada papan.
+            </p>
+          </div>
+
+          <div class="col-lg-6 reveal">
+            <div class="code-block">
+              <div class="code-head">
+                <i class="bi bi-code-slash" aria-hidden="true"></i> smart_jemuran.ino
+              </div>
+              <pre><code><span class="tok-key">void</span> <span class="tok-fn">loop</span>() {
+  <span class="tok-key">int</span> nilai = <span class="tok-fn">analogRead</span>(A0);        <span class="tok-com">// baca sensor hujan</span>
+  <span class="tok-key">bool</span> hujan = nilai &lt; AMBANG;       <span class="tok-com">// basah = nilai turun</span>
+
+  servo.<span class="tok-fn">write</span>(hujan ? <span class="tok-num">90</span> : <span class="tok-num">0</span>);       <span class="tok-com">// 90° tutup, 0° buka</span>
+
+  lcd.<span class="tok-fn">setCursor</span>(<span class="tok-num">0</span>, <span class="tok-num">0</span>);
+  lcd.<span class="tok-fn">print</span>(hujan ? <span class="tok-str">"HUJAN TERDETEKSI "</span> : <span class="tok-str">"CUACA CERAH     "</span>);
+  lcd.<span class="tok-fn">setCursor</span>(<span class="tok-num">0</span>, <span class="tok-num">1</span>);
+  lcd.<span class="tok-fn">print</span>(hujan ? <span class="tok-str">"ATAP TERTUTUP   "</span> : <span class="tok-str">"ATAP TERBUKA    "</span>);
+
+  <span class="tok-fn">delay</span>(<span class="tok-num">500</span>);                        <span class="tok-com">// jeda pembacaan berikutnya</span>
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SIMULASI ================= -->
+    <section class="section section--alt" id="simulasi">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Simulasi Interaktif</span>
+          <h2>Coba sendiri: teteskan air, lihat atap bereaksi.</h2>
+          <p>
+            Simulasi ini menjalankan logika yang sama dengan program Arduino: membaca nilai sensor,
+            membandingkannya dengan ambang, menggerakkan servo, lalu menampilkan status pada LCD.
+          </p>
+        </div>
+
+        <div class="sim reveal" id="simulator">
+          <div class="sim-stage">
+            <span class="sim-badge"><span class="dot" aria-hidden="true"></span> Mode simulasi</span>
+
+            <svg class="sim-scene" viewBox="0 0 480 400" role="img"
+                 aria-label="Simulasi jemuran otomatis: atap bergerak menutup saat sensor mendeteksi hujan">
+              <defs>
+                <linearGradient id="simRoof" x1="120" y1="182" x2="370" y2="196" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#34D399"/><stop offset="1" stop-color="#0EA5E9"/>
+                </linearGradient>
+                <linearGradient id="simCloth" x1="0" y1="0" x2="0" y2="1">
+                  <stop stop-color="#E2E8F0"/><stop offset="1" stop-color="#94A3B8"/>
+                </linearGradient>
+                <radialGradient id="simGlow" cx="0.5" cy="0.5" r="0.5">
+                  <stop stop-color="#22C55E" stop-opacity=".22"/><stop offset="1" stop-color="#22C55E" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <ellipse cx="240" cy="250" rx="210" ry="150" fill="url(#simGlow)"/>
+
+              <g class="sim-sun">
+                <circle cx="404" cy="62" r="16" fill="#FBBF24"/>
+                <g stroke="#FBBF24" stroke-width="3" stroke-linecap="round">
+                  <path d="M404 34v-8"/><path d="M404 98v8"/>
+                  <path d="M376 62h-8"/><path d="M432 62h8"/>
+                  <path d="M384 42l-6-6"/><path d="M424 82l6 6"/>
+                  <path d="M424 42l6-6"/><path d="M384 82l-6 6"/>
+                </g>
+              </g>
+
+              <g class="sim-rain" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round">
+                <line x1="100" y1="70" x2="100" y2="88"/>
+                <line x1="130" y1="40" x2="130" y2="58"/>
+                <line x1="160" y1="90" x2="160" y2="108"/>
+                <line x1="190" y1="55" x2="190" y2="73"/>
+                <line x1="220" y1="100" x2="220" y2="118"/>
+                <line x1="250" y1="45" x2="250" y2="63"/>
+                <line x1="280" y1="85" x2="280" y2="103"/>
+                <line x1="310" y1="60" x2="310" y2="78"/>
+                <line x1="340" y1="105" x2="340" y2="123"/>
+                <line x1="370" y1="50" x2="370" y2="68"/>
+                <line x1="400" y1="80" x2="400" y2="98"/>
+                <line x1="430" y1="55" x2="430" y2="73"/>
+              </g>
+
+              <path d="M40 360h400" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+              <rect x="120" y="190" width="10" height="170" rx="5" fill="#1E293B" stroke="#334155"/>
+              <rect x="360" y="190" width="10" height="170" rx="5" fill="#1E293B" stroke="#334155"/>
+              <path d="M125 230h240" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+
+              <path d="M160 230h50v11l-11 8v51h-28v-51l-11-8z" fill="url(#simCloth)"/>
+              <rect x="230" y="230" width="46" height="70" rx="4" fill="#CBD5E1"/>
+              <path d="M300 230h50v11l-11 8v51h-28v-51l-11-8z" fill="url(#simCloth)"/>
+
+              <g class="sim-roof">
+                <rect x="120" y="182" width="250" height="18" rx="5" fill="url(#simRoof)"/>
+                <rect x="120" y="182" width="250" height="3" rx="1.5" fill="#A7F3D0" opacity=".55"/>
+                <rect x="120" y="200" width="250" height="6" rx="3" fill="#0F766E" opacity=".5"/>
+                <rect class="sim-sensor" x="150" y="174" width="44" height="8" rx="2" fill="#0EA5E9"/>
+                <path d="M158 178h28" stroke="#E0F2FE" stroke-width="2" stroke-linecap="round"/>
+              </g>
+
+              <rect x="350" y="198" width="34" height="26" rx="4" fill="#2563EB"/>
+              <circle cx="370" cy="189" r="5" fill="#E2E8F0"/>
+            </svg>
+          </div>
+
+          <div class="sim-panel">
+            <div class="sim-lcd" role="status" aria-live="polite">
+              <div id="lcdLine1">CUACA CERAH</div>
+              <div id="lcdLine2">ATAP TERBUKA</div>
+            </div>
+
+            <div>
+              <div class="d-flex justify-content-between align-items-baseline mb-2">
+                <span class="small text-muted-2">Nilai sensor</span>
+                <span class="sim-value" id="sensorValue">820</span>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill" id="meterFill"></div>
+                <span class="meter-threshold" aria-hidden="true"></span>
+              </div>
+              <div class="d-flex justify-content-between mt-2 sim-scale">
+                <span>Basah</span><span>Ambang 500</span><span>Kering</span>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <span class="badge-soft">Servo <strong class="ms-1" id="servoValue">0°</strong></span>
+              <span class="badge-soft">Ambang <strong class="ms-1">500</strong></span>
+            </div>
+
+            <button class="btn btn-accent w-100" id="simToggle" type="button" aria-pressed="false">
+              <i class="bi bi-droplet" aria-hidden="true"></i> Teteskan air
+            </button>
+
+            <p class="sim-note mb-0">
+              <i class="bi bi-info-circle" aria-hidden="true"></i>
+              <span>Nilai sensor turun saat papan terkena air. Di bawah ambang 500, Arduino menutup atap.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DOKUMENTASI ================= -->
+    <section class="section" id="dokumentasi">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Dokumentasi Project</span>
+          <h2>Proses, pengujian, dan hasil akhir.</h2>
+          <p>
+            Dokumentasi berikut merangkum tahapan utama pembuatan Smart Jemuran, mulai dari perakitan
+            rangkaian hingga prototipe yang siap diuji.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-12 col-sm-6 col-lg-3 reveal">
+            <article class="doc-card">
+              <div class="doc-media">
+                <img src="assets/img/doc-1.svg" width="480" height="360" loading="lazy"
+                     alt="Ilustrasi perakitan rangkaian pada breadboard">
+              </div>
+              <div class="doc-body">
+                <h3>Perakitan rangkaian</h3>
+                <p>Arduino, sensor, servo, dan LCD dihubungkan di atas breadboard sebelum dipindahkan ke box.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3 reveal">
+            <article class="doc-card">
+              <div class="doc-media">
+                <img src="assets/img/doc-2.svg" width="480" height="360" loading="lazy"
+                     alt="Ilustrasi pengujian sensor hujan dengan tetesan air">
+              </div>
+              <div class="doc-body">
+                <h3>Pengujian sensor</h3>
+                <p>Papan sensor dibasahi untuk memastikan pembacaan analog dan tampilan LCD berubah sesuai kondisi.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3 reveal">
+            <article class="doc-card">
+              <div class="doc-media">
+                <img src="assets/img/lcd.svg" width="320" height="240" loading="lazy"
+                     alt="Ilustrasi tampilan LCD 16x2 dengan modul I2C">
+              </div>
+              <div class="doc-body">
+                <h3>Tampilan sistem</h3>
+                <p>LCD menampilkan dua baris status: kondisi cuaca dan posisi atap saat itu.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3 reveal">
+            <article class="doc-card">
+              <div class="doc-media">
+                <img src="assets/img/doc-3.svg" width="480" height="360" loading="lazy"
+                     alt="Ilustrasi prototipe akhir Smart Jemuran dengan atap tertutup">
+              </div>
+              <div class="doc-body">
+                <h3>Prototipe akhir</h3>
+                <p>Atap jemuran menutup otomatis saat hujan terdeteksi, dengan servo sebagai penggerak engsel.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div class="d-flex align-items-center gap-2">
+        <span class="brand-mark"><i class="bi bi-cloud-drizzle" aria-hidden="true"></i></span>
+        <div>
+          <div class="fw-bold text-white">Smart Jemuran</div>
+          <div>Proyek ICT 2026 · Arduino Uno</div>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <span class="d-none d-sm-inline">Dibuat untuk pembelajaran, dirancang untuk membantu.</span>
+        <a href="#top" class="btn btn-ghost btn-sm">Ke atas <i class="bi bi-arrow-up ms-1" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

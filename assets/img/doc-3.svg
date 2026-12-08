@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="Dokumentasi prototipe akhir Smart Jemuran dengan atap tertutup">
+  <defs>
+    <linearGradient id="roof2" x1="80" y1="90" x2="400" y2="130" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#34D399"/><stop offset="1" stop-color="#0EA5E9"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M40 320h400" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+  <rect x="110" y="130" width="12" height="190" rx="6" fill="#1E293B" stroke="#334155"/>
+  <rect x="358" y="130" width="12" height="190" rx="6" fill="#1E293B" stroke="#334155"/>
+  <path d="M116 170h248" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+
+  <path d="M150 170h44v10l-10 8v52h-24v-52l-10-8z" fill="#CBD5E1"/>
+  <rect x="212" y="170" width="40" height="70" rx="4" fill="#94A3B8"/>
+  <path d="M270 170h44v10l-10 8v52h-24v-52l-10-8z" fill="#CBD5E1"/>
+
+  <path d="M70 120 410 96v16L70 136z" fill="url(#roof2)"/>
+  <path d="M70 136 410 112v9L70 145z" fill="#0F766E" opacity=".55"/>
+
+  <rect x="330" y="104" width="34" height="26" rx="5" fill="#2563EB"/>
+  <rect x="336" y="96" width="22" height="9" rx="3" fill="#1D4ED8"/>
+  <rect x="200" y="104" width="44" height="9" rx="3" fill="#0EA5E9"/>
+
+  <g stroke="#38BDF8" stroke-width="3" stroke-linecap="round" opacity=".7">
+    <path d="M100 30v14"/><path d="M160 20v14"/><path d="M220 36v14"/>
+    <path d="M280 22v14"/><path d="M340 34v14"/><path d="M400 24v14"/>
+  </g>
+</svg>

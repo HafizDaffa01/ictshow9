@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="LCD 16x2 dengan modul I2C">
+  <rect x="26" y="58" width="268" height="124" rx="10" fill="#065F46"/>
+  <rect x="46" y="76" width="228" height="88" rx="4" fill="#042F2E"/>
+
+  <g fill="#34D399" opacity=".85">
+    <rect x="58" y="90" width="20" height="10" rx="2"/><rect x="84" y="90" width="20" height="10" rx="2"/>
+    <rect x="110" y="90" width="20" height="10" rx="2"/><rect x="136" y="90" width="20" height="10" rx="2"/>
+    <rect x="162" y="90" width="20" height="10" rx="2"/><rect x="188" y="90" width="20" height="10" rx="2"/>
+    <rect x="214" y="90" width="20" height="10" rx="2"/><rect x="240" y="90" width="20" height="10" rx="2"/>
+    <rect x="58" y="118" width="20" height="10" rx="2"/><rect x="84" y="118" width="20" height="10" rx="2"/>
+    <rect x="110" y="118" width="20" height="10" rx="2"/><rect x="136" y="118" width="20" height="10" rx="2"/>
+    <rect x="162" y="118" width="20" height="10" rx="2"/><rect x="188" y="118" width="20" height="10" rx="2"/>
+    <rect x="214" y="118" width="20" height="10" rx="2"/><rect x="240" y="118" width="20" height="10" rx="2"/>
+  </g>
+
+  <rect x="104" y="168" width="112" height="40" rx="5" fill="#1D4ED8"/>
+  <circle cx="126" cy="188" r="9" fill="#1E40AF"/>
+  <path d="M120 188h12" stroke="#DBEAFE" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="146" y="178" width="26" height="20" rx="2" fill="#0F172A"/>
+  <g fill="#FBBF24">
+    <rect x="182" y="208" width="7" height="9" rx="1"/>
+    <rect x="194" y="208" width="7" height="9" rx="1"/>
+    <rect x="206" y="208" width="7" height="9" rx="1"/>
+    <rect x="218" y="208" width="7" height="9" rx="1"/>
+  </g>
+
+  <g fill="#0B1220">
+    <circle cx="40" cy="72" r="4"/><circle cx="280" cy="72" r="4"/>
+    <circle cx="40" cy="168" r="4"/><circle cx="280" cy="168" r="4"/>
+  </g>
+</svg>

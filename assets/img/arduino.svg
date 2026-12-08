@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Board Arduino Uno">
+  <defs>
+    <pattern id="pins" width="12" height="14" patternUnits="userSpaceOnUse">
+      <rect width="12" height="14" fill="#0F172A"/>
+      <circle cx="6" cy="7" r="2.4" fill="#FBBF24"/>
+    </pattern>
+  </defs>
+
+  <rect x="34" y="52" width="252" height="140" rx="10" fill="#0E7490"/>
+  <rect x="34" y="52" width="252" height="140" rx="10" fill="none" stroke="#155E75" stroke-width="2"/>
+
+  <rect x="18" y="72" width="34" height="28" rx="3" fill="#CBD5E1"/>
+  <rect x="18" y="72" width="34" height="28" rx="3" fill="none" stroke="#94A3B8"/>
+  <rect x="20" y="122" width="32" height="30" rx="5" fill="#0F172A"/>
+  <circle cx="36" cy="137" r="7" fill="#334155"/>
+
+  <rect x="96" y="44" width="168" height="14" rx="3" fill="url(#pins)"/>
+  <rect x="96" y="186" width="168" height="14" rx="3" fill="url(#pins)"/>
+
+  <rect x="150" y="116" width="64" height="44" rx="3" fill="#0F172A"/>
+  <g fill="#94A3B8">
+    <rect x="156" y="110" width="4" height="6"/><rect x="166" y="110" width="4" height="6"/>
+    <rect x="176" y="110" width="4" height="6"/><rect x="186" y="110" width="4" height="6"/>
+    <rect x="196" y="110" width="4" height="6"/><rect x="206" y="110" width="4" height="6"/>
+    <rect x="156" y="160" width="4" height="6"/><rect x="166" y="160" width="4" height="6"/>
+    <rect x="176" y="160" width="4" height="6"/><rect x="186" y="160" width="4" height="6"/>
+    <rect x="196" y="160" width="4" height="6"/><rect x="206" y="160" width="4" height="6"/>
+  </g>
+
+  <rect x="60" y="96" width="26" height="18" rx="2" fill="#0F172A"/>
+  <rect x="60" y="130" width="26" height="18" rx="2" fill="#0F172A"/>
+  <circle cx="120" cy="100" r="7" fill="#0F172A"/>
+  <circle cx="120" cy="100" r="3" fill="#22C55E"/>
+  <rect x="232" y="96" width="30" height="20" rx="2" fill="#0F172A"/>
+  <rect x="232" y="130" width="30" height="20" rx="2" fill="#0F172A"/>
+
+  <text x="196" y="104" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" fill="#E0F2FE" text-anchor="middle">UNO</text>
+
+  <g fill="#0B1220">
+    <circle cx="48" cy="66" r="4"/><circle cx="272" cy="66" r="4"/>
+    <circle cx="48" cy="178" r="4"/><circle cx="272" cy="178" r="4"/>
+  </g>
+</svg>

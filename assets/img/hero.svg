@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Ilustrasi Smart Jemuran: atap otomatis menutup jemuran saat hujan">
+  <defs>
+    <linearGradient id="roof" x1="96" y1="140" x2="544" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#34D399"/><stop offset="1" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#E2E8F0"/><stop offset="1" stop-color="#94A3B8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop stop-color="#22C55E" stop-opacity=".28"/><stop offset="1" stop-color="#22C55E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="320" cy="290" rx="270" ry="190" fill="url(#glow)"/>
+  <path d="M56 406h528" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+
+  <rect x="146" y="176" width="12" height="230" rx="6" fill="#1E293B" stroke="#334155"/>
+  <rect x="482" y="176" width="12" height="230" rx="6" fill="#1E293B" stroke="#334155"/>
+  <path d="M152 216h336" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+
+  <path d="M196 216h56v12l-12 9v64h-32v-64l-12-9z" fill="url(#cloth)" opacity=".92"/>
+  <rect x="272" y="216" width="52" height="88" rx="4" fill="#CBD5E1" opacity=".9"/>
+  <path d="M344 216h56v12l-12 9v64h-32v-64l-12-9z" fill="url(#cloth)" opacity=".92"/>
+  <rect x="220" y="210" width="8" height="14" rx="2" fill="#F59E0B"/>
+  <rect x="294" y="210" width="8" height="14" rx="2" fill="#F59E0B"/>
+  <rect x="368" y="210" width="8" height="14" rx="2" fill="#F59E0B"/>
+
+  <path d="M96 168 544 140v18L96 186z" fill="url(#roof)"/>
+  <path d="M96 186 544 158v10L96 196z" fill="#0F766E" opacity=".55"/>
+  <path d="M152 176v-8M488 176v-14" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+
+  <rect x="462" y="150" width="40" height="30" rx="5" fill="#2563EB"/>
+  <rect x="470" y="142" width="24" height="10" rx="3" fill="#1D4ED8"/>
+  <path d="M482 142v-6" stroke="#E2E8F0" stroke-width="5" stroke-linecap="round"/>
+
+  <rect x="286" y="150" width="52" height="10" rx="3" fill="#0EA5E9"/>
+  <path d="M296 155h32" stroke="#E0F2FE" stroke-width="2" stroke-linecap="round"/>
+  <path d="M338 155c40 0 60-6 96-6" stroke="#22C55E" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round" opacity=".8"/>
+
+  <g stroke="#38BDF8" stroke-width="3" stroke-linecap="round" opacity=".75">
+    <path d="M120 44v16"/><path d="M176 30v16"/><path d="M232 52v16"/><path d="M288 34v16"/>
+    <path d="M344 50v16"/><path d="M400 32v16"/><path d="M456 48v16"/><path d="M512 36v16"/>
+  </g>
+  <g stroke="#38BDF8" stroke-width="2" stroke-linecap="round" opacity=".5">
+    <path d="M150 150c4-6 8-6 12 0"/><path d="M250 146c4-6 8-6 12 0"/><path d="M420 138c4-6 8-6 12 0"/>
+  </g>
+</svg>

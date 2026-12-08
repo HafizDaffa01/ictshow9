@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="Dokumentasi perakitan rangkaian pada breadboard">
+  <defs>
+    <pattern id="holes" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="2" fill="#94A3B8"/>
+    </pattern>
+  </defs>
+
+  <rect x="60" y="150" width="360" height="150" rx="10" fill="#E2E8F0"/>
+  <rect x="60" y="150" width="360" height="150" rx="10" fill="none" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="76" y="160" width="328" height="52" fill="url(#holes)"/>
+  <rect x="76" y="238" width="328" height="52" fill="url(#holes)"/>
+  <rect x="76" y="214" width="328" height="22" fill="#CBD5E1"/>
+
+  <rect x="120" y="40" width="240" height="76" rx="8" fill="#0E7490"/>
+  <rect x="120" y="40" width="240" height="76" rx="8" fill="none" stroke="#155E75" stroke-width="2"/>
+  <rect x="140" y="34" width="200" height="10" rx="2" fill="#0F172A"/>
+  <rect x="140" y="112" width="200" height="10" rx="2" fill="#0F172A"/>
+  <rect x="196" y="62" width="88" height="34" rx="3" fill="#0F172A"/>
+  <text x="240" y="86" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#E0F2FE" text-anchor="middle">UNO</text>
+
+  <rect x="96" y="176" width="70" height="26" rx="4" fill="#1D4ED8"/>
+  <rect x="300" y="176" width="70" height="26" rx="4" fill="#1D4ED8"/>
+  <rect x="200" y="250" width="80" height="26" rx="4" fill="#1D4ED8"/>
+
+  <g fill="none" stroke-width="4" stroke-linecap="round">
+    <path d="M150 116c0 24-20 24-20 60" stroke="#EF4444"/>
+    <path d="M180 116c0 24-20 24-20 60" stroke="#0F172A"/>
+    <path d="M330 116c0 24 20 24 20 60" stroke="#3B82F6"/>
+    <path d="M300 116c0 24 20 24 20 60" stroke="#F59E0B"/>
+  </g>
+</svg>

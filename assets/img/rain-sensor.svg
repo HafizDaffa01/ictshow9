@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Modul sensor hujan dengan papan sensor dan modul komparator">
+  <rect x="18" y="64" width="140" height="112" rx="8" fill="#1D4ED8"/>
+  <rect x="28" y="74" width="120" height="92" rx="5" fill="#1E40AF"/>
+
+  <g stroke="#DBEAFE" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M40 88h96"/>
+    <path d="M48 88v30M80 88v30M112 88v30"/>
+    <path d="M40 152h96"/>
+    <path d="M64 152v-30M96 152v-30M128 152v-30"/>
+  </g>
+
+  <rect x="186" y="76" width="112" height="88" rx="8" fill="#1D4ED8"/>
+  <circle cx="214" cy="102" r="12" fill="#1E40AF"/>
+  <path d="M207 102h14" stroke="#DBEAFE" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="214" cy="134" r="5" fill="#22C55E"/>
+  <rect x="240" y="92" width="30" height="30" rx="2" fill="#0F172A"/>
+  <g fill="#FBBF24">
+    <rect x="196" y="164" width="8" height="10" rx="1"/>
+    <rect x="212" y="164" width="8" height="10" rx="1"/>
+    <rect x="228" y="164" width="8" height="10" rx="1"/>
+    <rect x="244" y="164" width="8" height="10" rx="1"/>
+  </g>
+
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <path d="M158 100c14 0 14-8 28-8" stroke="#EF4444"/>
+    <path d="M158 120h28" stroke="#0F172A"/>
+    <path d="M158 140c14 0 14 8 28 8" stroke="#3B82F6"/>
+  </g>
+</svg>
